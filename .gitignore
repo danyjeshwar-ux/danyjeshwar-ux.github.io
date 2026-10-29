@@ -1,0 +1,27 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+# Installed dependencies and caches
+node_modules/
+vendor/
+__pycache__/
+*.py[cod]
+.cache/
+.next/
+coverage/
+# Logs, system files, editor state, archives
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.zip
+# Keep dany-jeshwar-app/assets: required static runtime files.
