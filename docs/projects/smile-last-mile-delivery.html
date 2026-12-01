@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sMile — A last-mile delivery app · Dany Jeshwar</title>
+<meta name="description" content="An Android app that lets delivery executives pick up, deliver and prove delivery of micro-finance orders in remote villages — even without signal.">
+<meta property="og:title" content="sMile — A last-mile delivery app · Dany Jeshwar">
+<meta property="og:description" content="An Android app that lets delivery executives pick up, deliver and prove delivery of micro-finance orders in remote villages — even without signal.">
+<meta property="og:site_name" content="Dany Jeshwar">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="../assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="../index.html" aria-label="Dany Jeshwar, home">Dany Jeshwar<span class="dot" aria-hidden="true">.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#work">Projects</a></li>
+        <li><a href="../index.html#tools">Tools</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="icon-btn" href="https://github.com/danyjeshwar-ux" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub (opens in a new tab)</span>
+        </a>
+        <a class="icon-btn" href="https://x.com/dany_jeshwar" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only">X (opens in a new tab)</span>
+        </a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/dany-jeshwar/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn (opens in a new tab)</span>
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case wrap">
+  <div class="case-grid">
+    <aside class="case-side">
+      <a class="back" href="../index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to projects</a>
+      <nav class="toc" aria-label="On this page">
+        <span class="mono">On this page</span>
+        <ol>
+            <li><a href="#overview"><span class="n" aria-hidden="true">01</span>Overview</a></li>
+            <li><a href="#problem"><span class="n" aria-hidden="true">02</span>Problem statement</a></li>
+            <li><a href="#research"><span class="n" aria-hidden="true">03</span>User research</a></li>
+            <li><a href="#architecture"><span class="n" aria-hidden="true">04</span>Architecture</a></li>
+            <li><a href="#flow"><span class="n" aria-hidden="true">05</span>User flow</a></li>
+            <li><a href="#sketches"><span class="n" aria-hidden="true">06</span>Sketch &amp; lo-fi screens</a></li>
+            <li><a href="#visual"><span class="n" aria-hidden="true">07</span>Visual craft &amp; components</a></li>
+            <li><a href="#screens"><span class="n" aria-hidden="true">08</span>Key screens</a></li>
+            <li><a href="#offline"><span class="n" aria-hidden="true">09</span>Designing for offline</a></li>
+            <li><a href="#outcomes"><span class="n" aria-hidden="true">10</span>Milestones &amp; outcomes</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article>
+      <header class="case-head">
+        <span class="overline mono">Project 01 / 08 · Android App · Logistics</span>
+        <h1>sMile — A last-mile delivery app</h1>
+        <p class="dek">An Android app that lets delivery executives pick up, deliver and prove delivery of micro-finance orders in remote villages — even without signal.</p>
+        <ul class="chips" aria-label="Tags">
+          <li>UX Research</li>
+          <li>Interaction Design</li>
+          <li>UI Design</li>
+          <li>Prototyping</li>
+        </ul>
+        <dl class="facts">
+          <div><dt class="mono">Client</dt><dd>Nexus Innovative Solutions Pvt Ltd, Chennai</dd></div>
+          <div><dt class="mono">Role</dt><dd>UX/UI designer</dd></div>
+          <div><dt class="mono">Year</dt><dd>2018</dd></div>
+          <div><dt class="mono">Duration</dt><dd>3 months</dd></div>
+          <div><dt class="mono">Platform</dt><dd>Android</dd></div>
+          <div><dt class="mono">Status</dt><dd>Shipped on Google Play</dd></div>
+        </dl>
+        <a class="btn btn-ghost ext" href="">Download from Play Store <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </header>
+
+      <figure class="case-figure"><img src="../assets/images/smile/cover-app.jpg" alt="Three sMile screens — Orders, Home and Proof of delivery — on a blue background" width="1600" height="840" fetchpriority="high"></figure>
+
+        <!-- ============================================================
+             sMile case study body. Inserted by tools/gen-projects.pl.
+             Source: sources/sMile/case-studies/smile-last-mile-delivery.md
+             plus project notes from Dany (2018).
+             ============================================================ -->
+
+        <section id="overview" class="case-section reveal" aria-labelledby="overview-title">
+          <span class="label mono"><b>01</b> — Overview</span>
+          <h2 id="overview-title">Delivering to villages the courier networks never reach.</h2>
+          <p>People in rural India buy everyday products — mixer grinders, phones, solar lights — through loans from micro-finance banks. Our client fulfils those orders: goods travel by courier to a main hub, and the client’s own delivery executives carry them from there to the customer’s door in remote villages.</p>
+          <p>sMile is the Android app we built in 2018 to run that last mile. As the designer, I took it from field research and flows to UI, prototypes and developer handoff — and it shipped on Google Play.</p>
+          <div class="tldr">
+            <div class="tldr-item"><span class="mono">The problem</span><p>Every step was paper: dispatch notes, customer signatures, POD copies posted back by courier partners. The client had no live view of what was dispatched or delivered.</p></div>
+            <div class="tldr-item"><span class="mono">The users</span><p>Delivery executives working in villages with little or no internet, many more comfortable in their local language than in English.</p></div>
+            <div class="tldr-item"><span class="mono">The app</span><p>An offline-first, multilingual app: docket verification, batch dispatch, offline maps, proof of delivery captured offline, shift check-in and auto-sync.</p></div>
+            <div class="tldr-item"><span class="mono">The result</span><p>Paperwork replaced by a digital trail, and day-to-day delivery updates for the client — even from places with no signal.</p></div>
+          </div>
+        </section>
+
+        <section id="problem" class="case-section reveal" aria-labelledby="problem-title">
+          <span class="label mono"><b>02</b> — Problem statement</span>
+          <h2 id="problem-title">Everything ran on paper.</h2>
+          <p>Before sMile, the client had no way to track a product once it left the warehouse. Dispatch notes were printed, signatures were collected on paper at the customer’s door, and proof-of-delivery copies had to be posted back by courier companies. Paperwork went missing, updates arrived days late, and disputes were hard to settle.</p>
+
+          <h3 class="sub">How a product reached the customer</h3>
+          <ol class="chain" aria-label="Delivery chain">
+            <li><span class="chain-n mono">01</span><b>Client warehouse</b><span>Ships the financed order</span></li>
+            <li><span class="chain-n mono">02</span><b>Courier partners</b><span>Bluedart · DTDC · Professional</span></li>
+            <li><span class="chain-n mono">03</span><b>Main hub</b><span>Docket checked, stock received</span></li>
+            <li class="chain-key"><span class="chain-n mono">04</span><b>Delivery executive</b><span>Picks up and travels the last mile</span></li>
+            <li><span class="chain-n mono">05</span><b>Customer’s village</b><span>Remote, often no internet</span></li>
+          </ol>
+          <p class="shot-note">sMile covers steps 03–05: the stretch where major delivery partners don’t go.</p>
+
+          <h3 class="sub">What was broken</h3>
+          <ul class="case-list">
+            <li><strong>No tracking at all.</strong> The client couldn’t see dispatch or delivery status until paper came back.</li>
+            <li><strong>Paper at every step.</strong> Sending documents, getting them signed by customers and receiving copies back from courier companies was slow and unreliable.</li>
+            <li><strong>Pickups were hard to verify.</strong> Item counts at the hub were checked against paper dockets by hand.</li>
+            <li><strong>No signal in the field.</strong> The villages are too interior for major delivery partners — and often have no basic internet.</li>
+            <li><strong>An English-only tool wouldn’t work.</strong> Many executives aren’t familiar with English delivery terms.</li>
+          </ul>
+
+          <h3 class="sub">Goals</h3>
+          <ol class="goals">
+            <li><span>Replace paper with one app: pickup → dispatch → delivery → proof → sync.</span></li>
+            <li><span>Give the client a day-to-day view of every consignment.</span></li>
+            <li><span>Work fully offline, including maps and proof of delivery, and sync later.</span></li>
+            <li><span>Be usable by executives in their own language.</span></li>
+            <li><span>Make due and overdue deliveries obvious at a glance.</span></li>
+          </ol>
+        </section>
+
+        <section id="research" class="case-section reveal" aria-labelledby="research-title">
+          <span class="label mono"><b>03</b> — User research</span>
+          <h2 id="research-title">Learning the job on the road.</h2>
+          <h3 class="sub">Research methods</h3>
+          <div class="cards-4">
+            <div class="mini-card"><span class="mono num">M1</span><h4>Stakeholder sessions</h4><p>Operations, reporting needs and rules for statuses, branches and turnaround targets.</p></div>
+            <div class="mini-card"><span class="mono num">M2</span><h4>Executive interviews</h4><p>How executives plan the day, where they lose time and what goes wrong at the door.</p></div>
+            <div class="mini-card"><span class="mono num">M3</span><h4>Ride-alongs</h4><p>Real pickups at the hub and deliveries in villages: carrying goods, one-handed use, no signal.</p></div>
+            <div class="mini-card"><span class="mono num">M4</span><h4>Competitor review</h4><p>How delivery and logistics apps handle task lists, navigation and proof of delivery.</p></div>
+          </div>
+
+          <h3 class="sub">Who uses it</h3>
+          <div class="cards-3">
+            <div class="mini-card"><span class="tag tag-accent">Primary</span><h4>Delivery executive</h4><p>Picks up at the hub, finds customers in remote villages, proves each delivery and keeps working without signal.</p></div>
+            <div class="mini-card"><span class="tag">Secondary</span><h4>Hub manager</h4><p>Manages the hub and its delivery partners, and follows what was delivered, pending or failed.</p></div>
+            <div class="mini-card"><span class="tag">Secondary</span><h4>Operations team</h4><p>Uploads orders and takes care of in-and-out operations between the warehouse, couriers and hubs.</p></div>
+          </div>
+
+          <h3 class="sub">What we learned</h3>
+          <div class="insights">
+            <div class="insight"><span class="mono">01</span><h4>Offline is the normal case.</h4><p>Villages have little or no internet, so every action must save on the phone and sync when the executive is back online.</p></div>
+            <div class="insight"><span class="mono">02</span><h4>Maps must work without data.</h4><p>Addresses in interior villages are hard to find — the route has to be available offline.</p></div>
+            <div class="insight"><span class="mono">03</span><h4>Paper proof was the bottleneck.</h4><p>Capturing POD copies in the app, offline, removes the wait for couriers to post documents back.</p></div>
+            <div class="insight"><span class="mono">04</span><h4>Language is part of usability.</h4><p>English delivery terms confused many executives, so the app had to speak their language.</p></div>
+            <div class="insight"><span class="mono">05</span><h4>They think in a day’s run.</h4><p>Executives pick a batch at the hub and head out — they need multi-select and one “out for delivery” action.</p></div>
+            <div class="insight"><span class="mono">06</span><h4>Operations need the day, not the month.</h4><p>Day-to-day status and shift timings let operations plan, follow up and settle disputes.</p></div>
+          </div>
+        </section>
+
+        <section id="architecture" class="case-section reveal" aria-labelledby="architecture-title">
+          <span class="label mono"><b>04</b> — Architecture</span>
+          <h2 id="architecture-title">Four tabs within thumb reach.</h2>
+          <p>The core jobs sit one tap away in bottom tabs, so executives can work one-handed. Orders keep New, In progress and Completed in a single place, and the language and shift controls are always available.</p>
+
+          <figure class="ia" aria-labelledby="ia-cap">
+            <div class="ia-root"><span>sMile</span></div>
+            <div class="ia-onboard">
+              <span class="ia-label mono">Onboarding</span>
+              <ol class="ia-chain"><li>Splash</li><li>Choose language</li><li>Intro ×3</li><li>Login</li></ol>
+            </div>
+            <div class="ia-tabs">
+              <div class="ia-col">
+                <span class="ia-tab">Home</span>
+                <ul><li class="ia-key">Shift check-in / out</li><li>Sync status</li><li>Weekly progress</li><li>Status tiles</li><li>Turnaround time</li><li>By branch</li><li class="ia-link">Search</li></ul>
+              </div>
+              <div class="ia-col">
+                <span class="ia-tab">Pickups</span>
+                <ul><li>Filters: to verify · in transit · verified</li><li>Pickup details</li><li class="ia-key">Verify docket</li></ul>
+              </div>
+              <div class="ia-col">
+                <span class="ia-tab">Orders</span>
+                <ul><li>New · In progress · Completed</li><li>Filters sheet</li><li>Order details: customer · loan</li><li class="ia-key">Offline map &amp; navigation</li><li class="ia-key">Proof of delivery</li><li>Update status</li><li>Order history</li></ul>
+              </div>
+              <div class="ia-col">
+                <span class="ia-tab">Profile</span>
+                <ul><li>Stats &amp; account</li><li class="ia-key">Language</li><li>Alerts</li><li class="ia-key">Sync</li><li>About</li><li>Log out</li></ul>
+              </div>
+            </div>
+            <figcaption id="ia-cap" class="ia-cap">
+              <span><i class="dot dot-key" aria-hidden="true"></i>Key action</span>
+              <span>Every action saves on the phone first and syncs when online.</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="flow" class="case-section reveal" aria-labelledby="flow-title">
+          <span class="label mono"><b>05</b> — User flow</span>
+          <h2 id="flow-title">Hub to doorstep, in seven steps.</h2>
+          <p>The end-to-end flow follows a delivery executive’s day. Every step saves on the phone first, so the whole path works offline.</p>
+          <ol class="flow" aria-label="End-to-end user flow">
+            <li class="flow-step"><span class="flow-n mono">01</span><h4>Get started</h4><ul><li>Choose language</li><li>Intro slides</li><li>Login</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">02</span><h4>Start the shift</h4><ul><li>Check in</li><li>Home &amp; sync status</li><li>Status tiles &amp; TAT</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">03</span><h4>Pick up at the hub</h4><ul><li>Pickups</li><li>Pickup details</li><li>Verify docket</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">04</span><h4>Dispatch</h4><ul><li>Orders: New</li><li>Select orders</li><li>Move to out for delivery</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">05</span><h4>Reach the village</h4><ul><li>Order details</li><li>Offline map &amp; route</li><li>You’ve arrived</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">06</span><h4>Prove delivery</h4><ul><li>Delivery code</li><li>Customer signature</li><li>POD saved offline</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">07</span><h4>Close the day</h4><ul><li>Sync when online</li><li>Order history</li><li>Check out</li></ul></li>
+            <li class="flow-step flow-alt"><span class="flow-n mono">05b</span><h4>Can’t deliver?</h4><ul><li>Update status: on hold, refused or damaged</li><li>Add a remark for the hub</li></ul></li>
+          </ol>
+          <p class="flow-legend"><span><i class="ln ln-solid" aria-hidden="true"></i>Primary path</span><span><i class="ln ln-dash" aria-hidden="true"></i>Alternative path from step 05</span></p>
+        </section>
+
+        <section id="sketches" class="case-section reveal" aria-labelledby="sketches-title">
+          <span class="label mono"><b>06</b> — Sketch &amp; low-fidelity screens</span>
+          <h2 id="sketches-title">From paper sketches to low-fi screens.</h2>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 1</span><h3>Hand-drawn sketches</h3><p>Quick paper sketches of the five core moments: sign in, the day at a glance, orders, the route and proof of delivery.</p></div>
+            <div class="phones phones-wire" role="region" aria-label="Hand-drawn sketch screens" tabindex="0">
+              <figure><img src="../assets/images/smile/wireframes/sketch-01-login.png" alt="Hand-drawn sketch of the login screen" width="492" height="1066" loading="lazy"><figcaption>Login</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/sketch-02-home-dashboard.png" alt="Hand-drawn sketch of the home dashboard with status tiles" width="492" height="1066" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/sketch-03-orders.png" alt="Hand-drawn sketch of the orders list with tabs and checkboxes" width="492" height="1066" loading="lazy"><figcaption>Orders</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/sketch-04-map-navigation.png" alt="Hand-drawn sketch of the map with a route and Start navigation button" width="492" height="1066" loading="lazy"><figcaption>Map</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/sketch-05-proof-of-delivery.png" alt="Hand-drawn sketch of the delivery code screen with keypad" width="492" height="1066" loading="lazy"><figcaption>Proof of delivery</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 2</span><h3>Low-fidelity wireframes</h3><p>The same screens in clean greyscale, used to agree on structure, content priority and navigation with stakeholders before the visual design.</p></div>
+            <div class="phones phones-wire" role="region" aria-label="Low-fidelity wireframe screens" tabindex="0">
+              <figure><img src="../assets/images/smile/wireframes/lofi-01-login.png" alt="Low-fidelity wireframe of the login screen" width="492" height="1066" loading="lazy"><figcaption>Login</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/lofi-02-home-dashboard.png" alt="Low-fidelity wireframe of the home dashboard" width="492" height="1066" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/lofi-03-orders.png" alt="Low-fidelity wireframe of the orders list" width="492" height="1066" loading="lazy"><figcaption>Orders</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/lofi-04-map-navigation.png" alt="Low-fidelity wireframe of the map and navigation screen" width="492" height="1066" loading="lazy"><figcaption>Map</figcaption></figure>
+              <figure><img src="../assets/images/smile/wireframes/lofi-05-proof-of-delivery.png" alt="Low-fidelity wireframe of the delivery code screen" width="492" height="1066" loading="lazy"><figcaption>Proof of delivery</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="visual" class="case-section reveal" aria-labelledby="visual-title">
+          <span class="label mono"><b>07</b> — Visual craft &amp; components</span>
+          <h2 id="visual-title">Calm by default. Colour only when it means something.</h2>
+          <p>A solid-colour Android system: one brand blue used sparingly, neutral surfaces, and muted status tints that carry meaning — readable in bright sunlight on a basic phone. Below are the real tokens and components, rendered live. Switch the board between themes.</p>
+
+          <div class="ds" data-mode="light">
+            <div class="ds-bar">
+              <span class="ds-title">sMile design system</span>
+              <div class="ds-toggle" role="group" aria-label="Board theme">
+                <button type="button" data-ds-mode="light" aria-pressed="true">Light</button>
+                <button type="button" data-ds-mode="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+
+            <div class="ds-grid">
+              <!-- Brand -->
+              <div class="ds-panel ds-brand">
+                <span class="ds-eyebrow">Brand</span>
+                <div class="ds-hero-swatch"><span>primary</span><b>#2E66E4</b></div>
+                <div class="ds-row">
+                  <div class="sw"><i style="background:var(--s-primary-text)"></i><span>primary-text</span><b class="l">#2E66E4</b><b class="d">#86A8F5</b></div>
+                  <div class="sw"><i style="background:var(--s-primary-soft)"></i><span>primary-soft</span><b class="l">#EBF0FC</b><b class="d">#1A2440</b></div>
+                </div>
+              </div>
+
+              <!-- Neutrals -->
+              <div class="ds-panel">
+                <span class="ds-eyebrow">Neutrals</span>
+                <div class="sw-list">
+                  <div class="sw"><i style="background:var(--s-bg)"></i><span>bg</span><b class="l">#F5F6F8</b><b class="d">#0E1014</b></div>
+                  <div class="sw"><i style="background:var(--s-surface)"></i><span>surface</span><b class="l">#FFFFFF</b><b class="d">#171A20</b></div>
+                  <div class="sw"><i style="background:var(--s-text)"></i><span>text</span><b class="l">#151821</b><b class="d">#ECEEF2</b></div>
+                  <div class="sw"><i style="background:var(--s-text-2)"></i><span>text-2</span><b class="l">#5B6270</b><b class="d">#A5ABB7</b></div>
+                  <div class="sw"><i style="background:var(--s-line)"></i><span>line</span><b class="l">#E7E9EE</b><b class="d">#242931</b></div>
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="ds-panel">
+                <span class="ds-eyebrow">Status</span>
+                <div class="st-swatches">
+                  <div class="st-sw st-sw-ok"><b>Success</b><span>Delivered · verified · on track</span></div>
+                  <div class="st-sw st-sw-warn"><b>Warning</b><span>On hold · due today · pending sync</span></div>
+                  <div class="st-sw st-sw-bad"><b>Danger</b><span>Refused · damaged · overdue</span></div>
+                  <div class="st-sw st-sw-info"><b>Info</b><span>In transit · out for delivery</span></div>
+                </div>
+              </div>
+
+              <!-- Type -->
+              <div class="ds-panel ds-type">
+                <span class="ds-eyebrow">Typography · Inter</span>
+                <div class="ty"><span class="ty-meta">Display 27/700</span><span class="t-display">Delivered</span></div>
+                <div class="ty"><span class="ty-meta">Headline 22/600</span><span class="t-head">Good morning, John</span></div>
+                <div class="ty"><span class="ty-meta">Title 16/600</span><span class="t-title">Preethi Mixer Grinder</span></div>
+                <div class="ty"><span class="ty-meta">Body 14/400</span><span class="t-body">Take the customer’s code and signature without signal.</span></div>
+                <div class="ty"><span class="ty-meta">Label 12/500</span><span class="t-label">Due today · Mylapore</span></div>
+                <div class="ty"><span class="ty-meta">Eyebrow 11/600</span><span class="t-eyebrow">This week</span></div>
+                <div class="ty"><span class="ty-meta">Tabular figures</span><span class="t-body t-num">A/c 9547 1568 96200</span></div>
+              </div>
+
+              <!-- Components -->
+              <div class="ds-panel ds-comp">
+                <span class="ds-eyebrow">Components</span>
+
+                <div class="c-group">
+                  <span class="c-name">Buttons · 50px · 14 radius</span>
+                  <div class="c-row">
+                    <span class="s-btn s-btn-primary">Deliver</span>
+                    <span class="s-btn s-btn-tonal">Update status</span>
+                    <span class="s-btn s-btn-outline">Call</span>
+                  </div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Status chips &amp; TAT alerts</span>
+                  <div class="c-row">
+                    <span class="s-chip s-ok">Delivered</span>
+                    <span class="s-chip s-info">Out for delivery</span>
+                    <span class="s-chip s-warn">On hold</span>
+                    <span class="s-chip s-bad">Refused</span>
+                  </div>
+                  <div class="c-row">
+                    <span class="s-tat s-ok-t">On track</span>
+                    <span class="s-tat s-warn-t">Due today</span>
+                    <span class="s-tat s-bad-t">Overdue</span>
+                  </div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Segmented tabs &amp; filter chips</span>
+                  <div class="s-tabs"><span class="on">New <em>6</em></span><span>In progress <em>3</em></span><span>Completed <em>3</em></span></div>
+                  <div class="c-row">
+                    <span class="s-filter on">✓ All 7</span><span class="s-filter">To verify 2</span><span class="s-filter">In transit 2</span>
+                  </div>
+                </div>
+
+                <div class="c-group c-two">
+                  <div>
+                    <span class="c-name">Text field</span>
+                    <div class="s-field"><span>Employee ID</span>DE001</div>
+                  </div>
+                  <div>
+                    <span class="c-name">Delivery code</span>
+                    <div class="s-otp"><span>2</span><span>4</span><span>6</span><span>8</span></div>
+                  </div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Sync banner &amp; weekly progress</span>
+                  <div class="s-banner s-banner-warn"><i aria-hidden="true">⟳</i>3 updates waiting to sync</div>
+                  <div class="s-banner s-banner-ok"><i aria-hidden="true">✓</i>All synced</div>
+                  <div class="s-progress" aria-hidden="true"><span style="flex:50" class="p-ok"></span><span style="flex:5" class="p-info"></span><span style="flex:12" class="p-warn"></span><span style="flex:8" class="p-bad"></span><span style="flex:26" class="p-rest"></span></div>
+                </div>
+
+                <div class="c-group c-two">
+                  <div>
+                    <span class="c-name">Controls</span>
+                    <div class="c-row"><span class="s-switch on" aria-hidden="true"><i></i></span><span class="s-small">On shift</span><span class="s-check" aria-hidden="true">✓</span><span class="s-small">Selected</span></div>
+                  </div>
+                  <div>
+                    <span class="c-name">Snackbar</span>
+                    <div class="s-snack">2 orders moved <b>Undo</b></div>
+                  </div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Bottom navigation · pill indicator</span>
+                  <div class="s-nav">
+                    <span class="on"><i aria-hidden="true">⌂</i>Home</span><span><i aria-hidden="true">▣</i>Pickups</span><span><i aria-hidden="true">☰</i>Orders</span><span><i aria-hidden="true">◯</i>Profile</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shape -->
+              <div class="ds-panel ds-shape">
+                <span class="ds-eyebrow">Shape &amp; spacing</span>
+                <div class="shape-row">
+                  <div class="shape"><i style="border-radius:18px"></i><span>Cards · 18px, 1px border, no shadow</span></div>
+                  <div class="shape"><i style="border-radius:14px;height:28px"></i><span>Buttons · 50px tall, 14px</span></div>
+                  <div class="shape"><i style="border-radius:28px 28px 0 0"></i><span>Sheets &amp; dialogs · 28px</span></div>
+                  <div class="shape"><i class="target"></i><span>Touch targets ≥ 44px · 16px side padding</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="screens" class="case-section reveal" aria-labelledby="screens-title">
+          <span class="label mono"><b>08</b> — Key screens</span>
+          <h2 id="screens-title">The app, flow by flow.</h2>
+          <p>Key screens grouped by the moment in the day they support.</p>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 1</span><h3>Get started</h3><p>Three slides explain the three jobs — pick up, deliver, prove — in under a minute. Login uses the employee ID, with inline validation.</p></div>
+            <div class="phones" role="region" aria-label="Get started screens" tabindex="0">
+              <figure><img src="../assets/images/smile/screens/02-intro-1.png" alt="Intro slide: Pick up with confidence" width="492" height="1066" loading="lazy"><figcaption>Pick up with confidence</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/03-intro-2.png" alt="Intro slide: Deliver what’s due first" width="492" height="1066" loading="lazy"><figcaption>Deliver what’s due first</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/04-intro-3.png" alt="Intro slide: Prove delivery, even offline" width="492" height="1066" loading="lazy"><figcaption>Prove delivery, even offline</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/05-login.png" alt="Login screen with employee ID and password" width="492" height="1066" loading="lazy"><figcaption>Login</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 2 &amp; 3</span><h3>Start the day, verify pickups</h3><p>Home shows sync status, weekly progress, status tiles, turnaround time against the 2-day target and consignments by branch. At the hub, pickups lead to a docket check with item counts per branch.</p></div>
+            <div class="phones" role="region" aria-label="Home and pickup screens" tabindex="0">
+              <figure><img src="../assets/images/smile/screens/06-home.png" alt="Home screen with greeting, sync status, weekly progress and status tiles" width="492" height="1066" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/08-pickups.png" alt="Pickups list with filters and verification status" width="492" height="1066" loading="lazy"><figcaption>Pickups</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/09-pickup-details.png" alt="Pickup details with vendor, docket number, products and branch quantities" width="492" height="1066" loading="lazy"><figcaption>Pickup details &amp; verify</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 4</span><h3>Plan and dispatch</h3><p>Every order card shows its TAT alert. Select several, move them to out for delivery in one action, and customers receive their delivery code.</p></div>
+            <div class="phones" role="region" aria-label="Order dispatch screens" tabindex="0">
+              <figure><img src="../assets/images/smile/screens/10-orders-new.png" alt="Orders: New, with TAT alerts on each order" width="492" height="1066" loading="lazy"><figcaption>Orders · New</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/11-orders-in-progress.png" alt="Orders: In progress, with out for delivery and on hold statuses" width="492" height="1066" loading="lazy"><figcaption>Orders · In progress</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 5</span><h3>At the customer</h3><p>Customer and loan details sit side by side, with call buttons for the branch manager and loan officer. The offline map gives the route, ETA and turn-by-turn steps.</p></div>
+            <div class="phones" role="region" aria-label="Order details and map screens" tabindex="0">
+              <figure><img src="../assets/images/smile/screens/13-order-customer.png" alt="Order details, customer tab, with address and map preview" width="492" height="1066" loading="lazy"><figcaption>Order · Customer</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/14-order-loan.png" alt="Order details, loan tab, with loan information and branch contacts" width="492" height="1066" loading="lazy"><figcaption>Order · Loan</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/15-map.png" alt="Map with route to the customer, 12 minutes away" width="492" height="1066" loading="lazy"><figcaption>Map &amp; navigation</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 6</span><h3>Prove delivery</h3><p>The customer reads out a 4-digit code and signs on screen. Nothing uploads at the door: the proof is saved offline and syncs later, with the TAT shown on completion.</p></div>
+            <div class="phones" role="region" aria-label="Proof of delivery screens" tabindex="0">
+              <figure><img src="../assets/images/smile/screens/16-pod-code.png" alt="Proof of delivery step 1: enter the delivery code" width="492" height="1066" loading="lazy"><figcaption>Delivery code</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/17-pod-signature.png" alt="Proof of delivery step 2: customer signature" width="492" height="1066" loading="lazy"><figcaption>Signature</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/18-delivered.png" alt="Delivered confirmation with delivery time and TAT" width="492" height="1066" loading="lazy"><figcaption>Delivered</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 7</span><h3>Order history</h3><p>A summary card shows TAT against the 2-day target, with a tracking timeline and the stored proof: code verified, signature, time and location.</p></div>
+            <div class="phones" role="region" aria-label="Order history screens" tabindex="0">
+              <figure><img src="../assets/images/smile/screens/19-history-tracking.png" alt="Order history tracking timeline" width="492" height="1066" loading="lazy"><figcaption>Tracking</figcaption></figure>
+              <figure><img src="../assets/images/smile/screens/21-history-proof.png" alt="Order history proof tab with verified code and signature" width="492" height="1066" loading="lazy"><figcaption>Proof</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="offline" class="case-section reveal" aria-labelledby="offline-title">
+          <span class="label mono"><b>09</b> — Designing for offline</span>
+          <h2 id="offline-title">Built for villages with no signal.</h2>
+          <div class="split">
+            <ul class="case-list">
+              <li>Every action — verifying a docket, changing a status, completing a delivery — saves on the phone first and joins a sync queue.</li>
+              <li>Maps and routes to customers are available offline.</li>
+              <li>Proof of delivery (code, signature and POD copies) is captured with no upload at the doorstep.</li>
+              <li>Home always shows the queue: amber “4 updates waiting to sync” or green “All synced”.</li>
+              <li>When the executive is back in coverage, sMile syncs and the hub gets the day’s updates.</li>
+              <li>Logging out warns when updates haven’t synced, and the sync screen shows each item go from waiting → sending → sent.</li>
+            </ul>
+            <figure class="phone-solo"><img src="../assets/images/smile/screens/23-sync.png" alt="Sync screen with three updates waiting and a Sync now button" width="492" height="1066" loading="lazy"><figcaption>Sync</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="outcomes" class="case-section reveal" aria-labelledby="outcomes-title">
+          <span class="label mono"><b>10</b> — Milestones &amp; outcomes</span>
+          <h2 id="outcomes-title">From paperwork to day-to-day visibility.</h2>
+          <div class="stats">
+            <div class="stat"><b>3</b><span>months from field research to Google Play</span></div>
+            <div class="stat"><b>28</b><span>screens designed, from onboarding to sync</span></div>
+            <div class="stat"><b>3</b><span>courier partners in one pickup flow: Bluedart, DTDC, Professional</span></div>
+            <div class="stat"><b>0</b><span>bars of signal needed to complete a delivery</span></div>
+          </div>
+
+          <h3 class="sub">Milestones</h3>
+          <ol class="milestones">
+            <li><span class="mono">Discover</span><b>Stakeholder sessions, interviews &amp; ride-alongs</b></li>
+            <li><span class="mono">Define</span><b>Information architecture, flows &amp; status model</b></li>
+            <li><span class="mono">Design</span><b>Hand-drawn wireframes, brand &amp; high-fidelity UI</b></li>
+            <li><span class="mono">Validate</span><b>InVision prototypes reviewed with stakeholders</b></li>
+            <li><span class="mono">Deliver</span><b>Zeplin handoff and launch on Google Play</b></li>
+          </ol>
+
+          <h3 class="sub">Outcomes</h3>
+          <div class="cards-4">
+            <div class="mini-card"><h4>Paper replaced</h4><p>Dispatch, signatures and POD copies moved from paper into the app.</p></div>
+            <div class="mini-card"><h4>Day-to-day tracking</h4><p>The client knows the status of every delivery each day, not when paperwork returns.</p></div>
+            <div class="mini-card"><h4>Works in remote villages</h4><p>Offline maps and offline proof let executives work where networks don’t reach.</p></div>
+            <div class="mini-card"><h4>Accessible to the field</h4><p>A multilingual interface and in-app shift check-in built for the people using it.</p></div>
+          </div>
+        </section>
+
+      <nav aria-label="Next project">
+        <a class="next" href="./totswap-kids-clothing-marketplace.html">
+          <span>
+            <span class="mono">Next project →</span>
+            <strong>TotSwap — Buy and resell kids’ clothes</strong>
+            <span class="sub">Kids’ clothing marketplace</span>
+          </span>
+          <span class="thumb" aria-hidden="true"><img src="../assets/images/totswap/cover.jpg" alt="" loading="lazy"></span>
+        </a>
+      </nav>
+      <div class="case-foot">
+        <a class="back" href="../index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to all projects</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot mono">
+      <span>© <span id="year">2026</span> Dany Jeshwar</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

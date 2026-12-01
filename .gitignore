@@ -24,4 +24,9 @@ Thumbs.db
 .vscode/
 *.swp
 *.zip
-# Keep dany-jeshwar-app/assets: required static runtime files.
+
+# Kept on this computer only, never published
+# sources: raw case-study notes, screens and prototype files
+# archive: the old exported site and old handover notes
+sources/
+archive/

@@ -1,0 +1,461 @@
+        <!-- ============================================================
+             TotSwap case study body. Inserted by tools/gen-projects.pl.
+             Source: sources/Totswap/totswap-kids-clothing-marketplace.md
+             Items marked [ADD] in the source (participant counts, Figma link)
+             are left out until Dany supplies them.
+             ============================================================ -->
+
+        <section id="overview" class="case-section reveal" aria-labelledby="overview-title">
+          <div class="ov-split">
+          <div class="ov-text">
+          <span class="label mono"><b>01</b> — Overview</span>
+          <h2 id="overview-title">Pre-loved kids’ clothes, without the guesswork.</h2>
+          <p>Children outgrow clothes within months, so families buy often and much of what they buy is barely worn. A resale marketplace saves parents money and keeps good clothes in use — but only if buyers can trust what they’re getting and sellers can list items quickly.</p>
+          <p>TotSwap was my main project for the Google UX Design Certificate: an iPhone app for buying and reselling children’s clothing. I took it end to end — research, wireframes, prototypes and two rounds of usability studies — and returned to it in 2026 to redesign it as a native-feeling iPhone app.</p>
+          </div>
+          <figure class="ov-walk" aria-label="Animated walkthrough of the TotSwap prototype">
+            <script src="../assets/js/totswap-walkthrough/totswap-walkthrough.js" defer></script>
+            <totswap-walkthrough max-width="380px"></totswap-walkthrough>
+            <img class="ov-walk-fallback" src="../assets/images/totswap/screens/05-home.webp" alt="TotSwap home screen" loading="lazy">
+          </figure>
+          </div>
+          <div class="tldr">
+            <div class="tldr-item"><span class="mono">The problem</span><p>Parents can’t find a simple, trustworthy place to buy and sell kids’ clothes. They worry about quality and cleanliness, and listing an item is a chore.</p></div>
+            <div class="tldr-item"><span class="mono">The insight</span><p>We assumed price drove everything. Interviews showed trust, convenience and time mattered just as much.</p></div>
+            <div class="tldr-item"><span class="mono">The app</span><p>Condition grades with a seller checklist, verified sellers, one-page checkout, a three-step sell flow and seven-day returns.</p></div>
+            <div class="tldr-item"><span class="mono">The process</span><p>Interviews, persona, journey map, paper and digital wireframes, two usability studies, then a 2026 redesign with a clickable prototype.</p></div>
+          </div>
+        </section>
+
+        <section id="problem" class="case-section reveal" aria-labelledby="problem-title">
+          <span class="label mono"><b>02</b> — Problem statement</span>
+          <h2 id="problem-title">Second-hand feels risky.</h2>
+          <p>Users struggle to find a simple, trustworthy platform to buy and sell children’s clothes. Is it clean? Is it really in good condition? What if it doesn’t fit?</p>
+
+          <h3 class="sub">What gets in the way</h3>
+          <ul class="case-list">
+            <li><strong>Quality concerns.</strong> No way to know if an item is clean, undamaged and as described.</li>
+            <li><strong>Complicated listing.</strong> Selling takes too many steps, so good clothes go unsold.</li>
+            <li><strong>Overwhelming options.</strong> Too much to scroll through without filters for age, size and condition.</li>
+            <li><strong>Return hassles.</strong> If an item doesn’t meet expectations, sending it back is frustrating.</li>
+          </ul>
+
+          <h3 class="sub">Goal</h3>
+          <p class="callout">An intuitive app that gives parents a seamless, reliable way to buy and sell children’s clothes — built around trust, convenience and time.</p>
+        </section>
+
+        <section id="research" class="case-section reveal" aria-labelledby="research-title">
+          <span class="label mono"><b>03</b> — User research</span>
+          <h2 id="research-title">It wasn’t only about price.</h2>
+          <p>I interviewed parents who buy and sell children’s clothes. We assumed affordability was the main driver. The research showed that trust, convenience and time mattered just as much — so the design focused on quality assurance, easy listing and a short path to checkout.</p>
+
+          <h3 class="sub">Who uses it</h3>
+          <div class="cards-3 cards-2">
+            <div class="mini-card"><span class="tag tag-accent">Primary</span><h4>Parent buying</h4><p>Wants affordable, clean, good-quality clothes in the right size, without spending an evening searching.</p></div>
+            <div class="mini-card"><span class="tag">Secondary</span><h4>Parent selling</h4><p>Wants to list outgrown clothes quickly, set a fair price and get paid without hassle.</p></div>
+          </div>
+
+          <h3 class="sub">Pain points</h3>
+          <div class="insights insights-2">
+            <div class="insight"><span class="mono">01</span><h4>Limited options</h4><p>Parents want stylish, durable and affordable clothes for toddlers.</p></div>
+            <div class="insight"><span class="mono">02</span><h4>Time-consuming</h4><p>They want a hassle-free shopping experience.</p></div>
+            <div class="insight"><span class="mono">03</span><h4>Quality assurance</h4><p>Clothes must be clean and in excellent condition.</p></div>
+            <div class="insight"><span class="mono">04</span><h4>Return hassles</h4><p>An easy way to return items that don’t meet expectations.</p></div>
+          </div>
+
+          <h3 class="sub">Persona &amp; problem statement</h3>
+          <figure class="case-shot"><img src="../assets/images/totswap/original/persona-natasha.webp" alt="Persona: Natasha Williams, 30, IT professional and mother of a toddler. Goals: stylish, durable, affordable clothes; save time; clean, excellent condition. Frustrations: hard to find good second-hand clothes; worries about cleanliness and authenticity." width="1167" height="654" loading="lazy"></figure>
+          <p class="callout">Natasha needs an affordable and trustworthy way to buy quality second-hand clothes for her child, because she struggles to find reliable platforms that offer convenience, safety and value for money.</p>
+
+          <h3 class="sub">User journey map</h3>
+          <figure class="case-shot"><img src="../assets/images/totswap/original/user-journey-map.webp" alt="Journey map across six stages — learns about the app, creates an account, browses, shortlists, checks out, receives the item — with tasks, feelings and improvement opportunities for each" width="1166" height="658" loading="lazy"></figure>
+          <p class="shot-note">Each stage pointed to an opportunity: simpler registration, smart filters, clear shipping and return policies, and simple returns.</p>
+        </section>
+
+        <section id="wireframes" class="case-section reveal" aria-labelledby="wireframes-title">
+          <span class="label mono"><b>04</b> — Wireframes &amp; prototype</span>
+          <h2 id="wireframes-title">From paper to a clickable flow.</h2>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 1</span><h3>Paper wireframes</h3><p>Quick sketches of the main screens to test structure and layout before going digital.</p></div>
+            <div class="phones phones-wire phones-flat" role="region" aria-label="Paper wireframes" tabindex="0">
+              <figure><img src="../assets/images/totswap/original/paper-wireframe-1.webp" alt="Paper wireframe of the home screen with search, categories and popular products" width="430" height="932" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/paper-wireframe-2.webp" alt="Paper wireframe of the buy screen with a product grid, sort and filter" width="430" height="932" loading="lazy"><figcaption>Buy</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/paper-wireframe-4.webp" alt="Paper wireframe of the product detail screen" width="430" height="932" loading="lazy"><figcaption>Product</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/paper-wireframe-3.webp" alt="Paper wireframe of the add product form" width="430" height="932" loading="lazy"><figcaption>Sell</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/paper-wireframe-5.webp" alt="Paper wireframe of the cart with checkout" width="430" height="932" loading="lazy"><figcaption>Cart</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 2</span><h3>Digital wireframes</h3><p>The sketches refined with key elements, interactions and visual hierarchy.</p></div>
+            <div class="phones phones-wire phones-flat" role="region" aria-label="Digital wireframes" tabindex="0">
+              <figure><img src="../assets/images/totswap/original/digital-wireframe-1.webp" alt="Digital wireframe of the home screen with search, categories and popular products" width="393" height="852" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/digital-wireframe-3.webp" alt="Digital wireframe of the buy screen with a product grid, sort and filter" width="393" height="852" loading="lazy"><figcaption>Buy</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/digital-wireframe-4.webp" alt="Digital wireframe of the product detail screen" width="393" height="852" loading="lazy"><figcaption>Product</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/digital-wireframe-2.webp" alt="Digital wireframe of the add product form" width="393" height="852" loading="lazy"><figcaption>Sell</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/digital-wireframe-5.webp" alt="Digital wireframe of the cart with checkout" width="393" height="852" loading="lazy"><figcaption>Cart</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 3</span><h3>Low-fidelity prototype</h3><p>Home, Buy, Product details, Sell and Cart connected in Figma, so the core flows could be tested before any visual design.</p></div>
+            <figure class="case-shot"><img src="../assets/images/totswap/original/lofi-prototype-flow.webp" alt="Figma low-fidelity prototype connecting Homepage, Buy, Product Details, Sell and Cart" width="881" height="575" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <section id="testing" class="case-section reveal" aria-labelledby="testing-title">
+          <span class="label mono"><b>05</b> — Usability studies</span>
+          <h2 id="testing-title">Two rounds, six changes.</h2>
+          <p>Two rounds of usability studies evaluated core functionality, ease of use and the overall design. Each finding led to a specific change.</p>
+
+          <div class="insights">
+            <div class="insight"><span class="mono">01</span><h4>Navigation confusion</h4><p>Clearer, consistent navigation.</p></div>
+            <div class="insight"><span class="mono">02</span><h4>Unclear product information</h4><p>Fuller details: size, colour, condition, seller.</p></div>
+            <div class="insight"><span class="mono">03</span><h4>No useful filters</h4><p>Age-group shortcuts plus sort and filter.</p></div>
+            <div class="insight"><span class="mono">04</span><h4>Checkout too long</h4><p>Fewer steps from cart to payment.</p></div>
+            <div class="insight"><span class="mono">05</span><h4>Weak product images</h4><p>A multi-image product gallery.</p></div>
+            <div class="insight"><span class="mono">06</span><h4>Search hard to find</h4><p>A more prominent search.</p></div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Before → after</span><h3>Shop and product detail</h3><p>Shop gained age-group shortcuts, sorting and a filter button. Product detail gained multiple images, a verified seller badge and clearer “Add to cart” and “Buy now” buttons.</p></div>
+            <div class="phones phones-flat" role="region" aria-label="Screens before and after the usability study" tabindex="0">
+              <figure><img src="../assets/images/totswap/original/shop-before.webp" alt="Shop before the study: a plain product grid" width="393" height="852" loading="lazy"><figcaption>Shop · before</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/shop-after.webp" alt="Shop after the study: age-group circles, sort and filter" width="393" height="852" loading="lazy"><figcaption>Shop · after</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/product-before.webp" alt="Product detail before the study: one image and a single button" width="393" height="852" loading="lazy"><figcaption>Product · before</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/product-after.webp" alt="Product detail after the study: verified seller badge and Add to cart and Buy now buttons" width="393" height="852" loading="lazy"><figcaption>Product · after</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="redesign" class="case-section reveal" aria-labelledby="redesign-title">
+          <span class="label mono"><b>06</b> — Why redesign</span>
+          <h2 id="redesign-title">The course version proved the idea. The research pointed to the gaps.</h2>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">2024–25</span><h3>Where the course project ended</h3><p>High-fidelity mockups in Figma, linking the full buy and sell flows.</p></div>
+            <div class="phones" role="region" aria-label="2024–25 high-fidelity mockups" tabindex="0">
+              <figure><img src="../assets/images/totswap/original/mockup-home.webp" alt="2024 home screen with a hamburger menu, categories and banner" width="799" height="1400" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/mockup-product-detail.webp" alt="2024 product detail screen" width="799" height="1400" loading="lazy"><figcaption>Product</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/mockup-cart.webp" alt="2024 cart with card, wallet, net banking and cash on delivery" width="799" height="1400" loading="lazy"><figcaption>Cart</figcaption></figure>
+              <figure><img src="../assets/images/totswap/original/mockup-side-drawer.webp" alt="2024 side drawer holding account, orders and help" width="799" height="1400" loading="lazy"><figcaption>Side drawer</figcaption></figure>
+            </div>
+          </div>
+
+          <h3 class="sub">What changed in 2026</h3>
+          <div class="solutions">
+            <div class="sol"><h4>A five-tab bar, no drawer</h4><p>Home, Shop, Sell, Wishlist and Account — everything one tap away.</p><span class="sol-was mono">Was: a hamburger drawer plus four tabs</span></div>
+            <div class="sol"><h4>Sign-up that knows your child</h4><p>Mobile number, OTP, then the child’s name, gender and age to power “Picked for your child”.</p><span class="sol-was mono">Was: no onboarding at all</span></div>
+            <div class="sol sol-key"><h4>Condition you can check</h4><p>A grade (Like new / Excellent / Good), a meter and the seller’s checklist: washed, no stains, smoke-free, pet-free.</p><span class="sol-was mono">Was: condition as a single word</span></div>
+            <div class="sol"><h4>Sellers with a track record</h4><p>Profiles with rating, reviews, items sold and reply time.</p><span class="sol-was mono">Was: a verified badge only</span></div>
+            <div class="sol sol-key"><h4>One-page checkout</h4><p>Bag, address, payment and price on one page, paid by UPI or card.</p><span class="sol-was mono">Was: four steps and four payment types</span></div>
+            <div class="sol"><h4>Sell in three steps</h4><p>Photos → details → price, with a suggested price range.</p><span class="sol-was mono">Was: one long form</span></div>
+            <div class="sol"><h4>Returns in a few taps</h4><p>Reason, photo, pickup day and refund method, from the order.</p><span class="sol-was mono">Was: no returns flow</span></div>
+            <div class="sol"><h4>Readable buttons</h4><p>A deeper rose for buttons; the original pink kept as the brand accent.</p><span class="sol-was mono">Was: white text on light pink</span></div>
+          </div>
+        </section>
+
+        <section id="flow" class="case-section reveal" aria-labelledby="flow-title">
+          <span class="label mono"><b>07</b> — User flow</span>
+          <h2 id="flow-title">Sign up to delivered, and back again.</h2>
+          <p>The end-to-end flow covers both sides of the marketplace: a parent buying, and a parent selling what their child has outgrown.</p>
+          <ol class="flow" aria-label="End-to-end user flow">
+            <li class="flow-step"><span class="flow-n mono">01</span><h4>Sign up</h4><ul><li>Mobile number</li><li>OTP</li><li>Child’s details</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">02</span><h4>Browse &amp; find</h4><ul><li>Picked for your child</li><li>Search</li><li>Shop &amp; filters</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">03</span><h4>Decide</h4><ul><li>Photos &amp; condition</li><li>Seller profile</li><li>Reviews</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">04</span><h4>Check out</h4><ul><li>One-page checkout</li><li>UPI or card</li><li>Order placed</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">05</span><h4>After the order</h4><ul><li>Order tracking</li><li>Delivered</li><li>Rate the seller</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">06</span><h4>Sell</h4><ul><li>Photos</li><li>Details &amp; condition</li><li>Price · item live</li></ul></li>
+            <li class="flow-step"><span class="flow-n mono">07</span><h4>Account</h4><ul><li>Wishlist</li><li>Seller verification</li><li>Help</li></ul></li>
+            <li class="flow-step flow-alt"><span class="flow-n mono">05b</span><h4>Not right?</h4><ul><li>Return request: reason, photo, pickup day</li><li>Refund to source or TotSwap credit</li></ul></li>
+          </ol>
+          <p class="flow-legend"><span><i class="ln ln-solid" aria-hidden="true"></i>Primary path</span><span><i class="ln ln-dash" aria-hidden="true"></i>Alternative path from step 05</span></p>
+        </section>
+
+        <section id="sketches" class="case-section reveal" aria-labelledby="sketches-title">
+          <span class="label mono"><b>08</b> — Sketch &amp; low-fidelity screens</span>
+          <h2 id="sketches-title">Redesign, sketched first.</h2>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 1</span><h3>Hand-drawn sketches</h3><p>Five key screens of the redesign, sketched in the same phone frame as the final designs.</p></div>
+            <div class="phones phones-wire pink" role="region" aria-label="Hand-drawn sketch screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/wireframes/sketch-01-home.webp" alt="Hand-drawn sketch of the home screen" width="492" height="962" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/sketch-02-shop-filters.webp" alt="Hand-drawn sketch of the shop screen with filters" width="492" height="962" loading="lazy"><figcaption>Shop &amp; filters</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/sketch-03-product-detail.webp" alt="Hand-drawn sketch of the product detail screen" width="492" height="962" loading="lazy"><figcaption>Product</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/sketch-04-checkout.webp" alt="Hand-drawn sketch of the checkout screen" width="492" height="962" loading="lazy"><figcaption>Checkout</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/sketch-05-sell-details.webp" alt="Hand-drawn sketch of the sell details screen" width="492" height="962" loading="lazy"><figcaption>Sell details</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Step 2</span><h3>Low-fidelity wireframes</h3><p>The same screens in clean greyscale, to settle structure and content priority before the visual design.</p></div>
+            <div class="phones phones-wire pink" role="region" aria-label="Low-fidelity wireframe screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/wireframes/lofi-01-home.webp" alt="Low-fidelity wireframe of the home screen" width="492" height="962" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/lofi-02-shop-filters.webp" alt="Low-fidelity wireframe of the shop screen with filters" width="492" height="962" loading="lazy"><figcaption>Shop &amp; filters</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/lofi-03-product-detail.webp" alt="Low-fidelity wireframe of the product detail screen" width="492" height="962" loading="lazy"><figcaption>Product</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/lofi-04-checkout.webp" alt="Low-fidelity wireframe of the checkout screen" width="492" height="962" loading="lazy"><figcaption>Checkout</figcaption></figure>
+              <figure><img src="../assets/images/totswap/wireframes/lofi-05-sell-details.webp" alt="Low-fidelity wireframe of the sell details screen" width="492" height="962" loading="lazy"><figcaption>Sell details</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="visual" class="case-section reveal" aria-labelledby="visual-title">
+          <span class="label mono"><b>09</b> — Visual craft &amp; components</span>
+          <h2 id="visual-title">Soft pink brand, iOS bones.</h2>
+          <p>The original TotSwap pink stays as the brand accent; a deeper rose carries buttons and prices so white text stays readable. Everything else is native iOS: SF Pro, large titles, a tab bar, sheets with grabbers and inset grouped lists. Below are the real tokens and components, rendered live.</p>
+
+          <div class="ds ds-ts" data-mode="light">
+            <div class="ds-bar">
+              <span class="ds-title">TotSwap design system</span>
+              <span class="ds-note">Light theme · iOS</span>
+            </div>
+
+            <div class="ds-grid">
+              <div class="ds-panel ds-brand">
+                <span class="ds-eyebrow">Brand</span>
+                <div class="ds-hero-swatch"><span>primary</span><b>#C93D78</b></div>
+                <div class="ds-row">
+                  <div class="sw"><i style="background:#F49AC1"></i><span>brand</span><b>#F49AC1</b></div>
+                  <div class="sw"><i style="background:#FDEAF2"></i><span>brand-soft</span><b>#FDEAF2</b></div>
+                  <div class="sw"><i style="background:var(--s-primary-text)"></i><span>primary-text</span><b>#B5336B</b></div>
+                  <div class="sw"><i style="background:var(--s-primary-soft)"></i><span>primary-soft</span><b>#FCEBF3</b></div>
+                </div>
+              </div>
+
+              <div class="ds-panel">
+                <span class="ds-eyebrow">Neutrals</span>
+                <div class="sw-list">
+                  <div class="sw"><i style="background:var(--s-surface)"></i><span>bg</span><b>#FFFFFF</b></div>
+                  <div class="sw"><i style="background:var(--s-bg)"></i><span>bg-2</span><b>#F4F4F7</b></div>
+                  <div class="sw"><i style="background:var(--s-text)"></i><span>text</span><b>#1C1C1E</b></div>
+                  <div class="sw"><i style="background:var(--s-text-2)"></i><span>text-2</span><b>#636369</b></div>
+                  <div class="sw"><i style="background:var(--s-line)"></i><span>line</span><b>#E8E8ED</b></div>
+                </div>
+              </div>
+
+              <div class="ds-panel">
+                <span class="ds-eyebrow">Status</span>
+                <div class="st-swatches">
+                  <div class="st-sw st-sw-ok"><b>Success</b><span>Verified seller · condition · earnings</span></div>
+                  <div class="st-sw st-sw-warn"><b>Warning</b><span>On the way · return pending</span></div>
+                  <div class="st-sw st-sw-bad"><b>Danger</b><span>Errors · returns</span></div>
+                  <div class="st-sw st-sw-star"><b>Star</b><span>Ratings · #E9A23B</span></div>
+                </div>
+              </div>
+
+              <div class="ds-panel ds-type">
+                <span class="ds-eyebrow">Typography · SF Pro</span>
+                <div class="ty"><span class="ty-meta">Large title 32/700</span><span class="t-display">Shop</span></div>
+                <div class="ty"><span class="ty-meta">Product title 24/700</span><span class="t-head">Unicorn Tulle Dress</span></div>
+                <div class="ty"><span class="ty-meta">Section 20/700</span><span class="t-title t-section">Picked for Mira</span></div>
+                <div class="ty"><span class="ty-meta">Headline 17/600</span><span class="t-title">Buy now</span></div>
+                <div class="ty"><span class="ty-meta">Body 15/400</span><span class="t-body">Washed, no stains, smoke-free home.</span></div>
+                <div class="ty"><span class="ty-meta">Footnote 13/400</span><span class="t-label">2–4 Y · Girls · Mini Mode</span></div>
+              </div>
+
+              <div class="ds-panel ds-comp">
+                <span class="ds-eyebrow">Components</span>
+
+                <div class="c-group">
+                  <span class="c-name">Buttons · 52px · 14 radius</span>
+                  <div class="c-row">
+                    <span class="s-btn s-btn-primary">Buy now</span>
+                    <span class="s-btn s-btn-outline s-btn-rose">Add to bag</span>
+                    <span class="s-btn s-btn-tonal">See all</span>
+                  </div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Condition grade &amp; meter</span>
+                  <div class="c-row">
+                    <span class="s-chip s-cond">Like new</span>
+                    <span class="s-chip s-cond">Excellent</span>
+                    <span class="s-chip s-cond">Good</span>
+                    <span class="s-chip s-ok">✓ Verified seller</span>
+                  </div>
+                  <div class="s-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="s-meter-l"><span>Good</span><span>Excellent</span><span>Like new</span></div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Price &amp; rating</span>
+                  <div class="c-row s-price"><b>₹649</b><s>₹1,799</s><em>64% off</em><span class="s-stars" aria-hidden="true">★★★★★</span><span class="s-small">4.8 · 126 reviews</span></div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Segmented control &amp; age chips</span>
+                  <div class="s-seg"><span class="on">Girl</span><span>Boy</span><span>Both</span></div>
+                  <div class="c-row">
+                    <span class="s-filter on">2–4 Y</span><span class="s-filter">4–6 Y</span><span class="s-filter">6–14 Y</span>
+                  </div>
+                </div>
+
+                <div class="c-group c-two">
+                  <div>
+                    <span class="c-name">Text field</span>
+                    <div class="s-field"><span>Mobile number</span>98450 12345</div>
+                  </div>
+                  <div>
+                    <span class="c-name">OTP</span>
+                    <div class="s-otp"><span>4</span><span>8</span><span>1</span><span>6</span></div>
+                  </div>
+                </div>
+
+                <div class="c-group c-two">
+                  <div>
+                    <span class="c-name">Controls</span>
+                    <div class="c-row"><span class="s-switch on" aria-hidden="true"><i></i></span><span class="s-small">Price-drop alerts</span></div>
+                  </div>
+                  <div>
+                    <span class="c-name">Toast with action</span>
+                    <div class="s-snack">Item removed <b>Undo</b></div>
+                  </div>
+                </div>
+
+                <div class="c-group">
+                  <span class="c-name">Tab bar · five tabs</span>
+                  <div class="s-nav s-nav-5">
+                    <span class="on"><i aria-hidden="true">⌂</i>Home</span><span><i aria-hidden="true">▦</i>Shop</span><span><i aria-hidden="true">⊕</i>Sell</span><span><i aria-hidden="true">♡</i>Wishlist</span><span><i aria-hidden="true">◯</i>Account</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ds-panel ds-shape">
+                <span class="ds-eyebrow">Shape &amp; spacing</span>
+                <div class="shape-row">
+                  <div class="shape"><i style="border-radius:14px;width:36px;height:45px"></i><span>Product cards · 4:5 photo, 14px</span></div>
+                  <div class="shape"><i style="border-radius:14px;height:28px"></i><span>Buttons · 52px tall, 14px</span></div>
+                  <div class="shape"><i style="border-radius:14px 14px 0 0"></i><span>Sheets · 14px top, with grabber</span></div>
+                  <div class="shape"><i class="target"></i><span>Touch targets ≥ 44px · 16px side padding</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="screens" class="case-section reveal" aria-labelledby="screens-title">
+          <span class="label mono"><b>10</b> — Key screens</span>
+          <h2 id="screens-title">The app, flow by flow.</h2>
+          <p>All 30 screens of the 2026 redesign, grouped by what the parent is trying to do.</p>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 1</span><h3>Sign up</h3><p>A mobile number and a 4-digit OTP, then the child’s name, gender and age group — which powers “Picked for your child” on Home. Invalid numbers and wrong codes shake and explain the error.</p></div>
+            <div class="phones pink" role="region" aria-label="Sign up screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/01-splash.webp" alt="Splash screen with the TotSwap logo on brand pink" width="492" height="962" loading="lazy"><figcaption>Splash</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/02-welcome.webp" alt="Welcome screen asking for name and mobile number" width="492" height="962" loading="lazy"><figcaption>Welcome</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/03-otp.webp" alt="OTP screen with four boxes and a keypad" width="492" height="962" loading="lazy"><figcaption>OTP</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/04-child-details.webp" alt="Child’s details: name, girl, boy or both, and age group" width="492" height="962" loading="lazy"><figcaption>Child’s details</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 2</span><h3>Browse and find</h3><p>Home leads with items in your child’s age group, collections and a trust strip. Search highlights matches live; the filter sheet shows a live result count so you never land on an empty page.</p></div>
+            <div class="phones pink" role="region" aria-label="Browse screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/05-home.webp" alt="Home with location, search, age shortcuts, banner and Picked for Mira" width="492" height="962" loading="lazy"><figcaption>Home</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/06-search.webp" alt="Search with highlighted live results and recent searches" width="492" height="962" loading="lazy"><figcaption>Search</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/07-shop.webp" alt="Shop with age circles, sort, filter and a product grid" width="492" height="962" loading="lazy"><figcaption>Shop</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/08-filters.webp" alt="Filters sheet with a live result count" width="492" height="962" loading="lazy"><figcaption>Filters</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 3</span><h3>Decide with confidence</h3><p>Swipeable photos, the saving against the original price, a condition grade with meter and checklist, and a seller card with rating, items sold and reply time.</p></div>
+            <div class="phones pink" role="region" aria-label="Product screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/09-product.webp" alt="Product page with photo, verified seller badge, price and condition" width="492" height="962" loading="lazy"><figcaption>Product</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/10-product-details.webp" alt="Product details: condition checklist, size, seller card and delivery" width="492" height="962" loading="lazy"><figcaption>Product details</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/11-seller-profile.webp" alt="Seller profile with rating, reviews and listings" width="492" height="962" loading="lazy"><figcaption>Seller profile</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 4</span><h3>Check out</h3><p>Bag, address, payment and price details on one page. Pay by UPI or card; remove an item and Undo is right there.</p></div>
+            <div class="phones pink" role="region" aria-label="Checkout screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/12-checkout.webp" alt="One-page checkout with bag, address, payment and price details" width="492" height="962" loading="lazy"><figcaption>Checkout</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/13-add-card.webp" alt="Add card sheet" width="492" height="962" loading="lazy"><figcaption>Add card</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/14-payment-pending.webp" alt="Approve in your UPI app, with amount and timer" width="492" height="962" loading="lazy"><figcaption>Payment pending</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/15-order-placed.webp" alt="Order placed with order number and delivery date" width="492" height="962" loading="lazy"><figcaption>Order placed</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 5</span><h3>Track the order</h3><p>Every order with its status, a timeline from placed to delivered, and Rate seller and Return on the delivered order.</p></div>
+            <div class="phones pink" role="region" aria-label="Order tracking screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/16-orders.webp" alt="My orders with statuses" width="492" height="962" loading="lazy"><figcaption>My orders</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/17-order-tracking.webp" alt="Order tracking timeline" width="492" height="962" loading="lazy"><figcaption>Tracking</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/18-order-delivered.webp" alt="Delivered order with Rate seller and Return buttons" width="492" height="962" loading="lazy"><figcaption>Delivered</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 5b</span><h3>Rate or return</h3><p>Rate with stars and quick tags. Or return in a few taps: reason, optional photo, pickup day and refund method.</p></div>
+            <div class="phones pink" role="region" aria-label="Rate and return screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/19-rate-seller.webp" alt="Rate seller with stars and quick tags" width="492" height="962" loading="lazy"><figcaption>Rate seller</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/20-return-request.webp" alt="Return request with reason, photo, pickup day and refund method" width="492" height="962" loading="lazy"><figcaption>Return request</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/21-return-booked.webp" alt="Return booked with pickup and refund dates" width="492" height="962" loading="lazy"><figcaption>Return booked</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 6</span><h3>Sell in three steps</h3><p>Photos first, then details and the condition checklist buyers will see, then a price from a suggested range — with what you earn after the 10% fee.</p></div>
+            <div class="phones pink" role="region" aria-label="Sell screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/22-sell.webp" alt="Sell tab with how it works and My listings" width="492" height="962" loading="lazy"><figcaption>Sell</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/23-sell-photos.webp" alt="Sell step 1: photos with tips" width="492" height="962" loading="lazy"><figcaption>1 · Photos</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/24-sell-details.webp" alt="Sell step 2: details, condition grade and checklist" width="492" height="962" loading="lazy"><figcaption>2 · Details</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/25-sell-price.webp" alt="Sell step 3: suggested price range and earnings" width="492" height="962" loading="lazy"><figcaption>3 · Price</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/26-sell-live.webp" alt="Item live confirmation" width="492" height="962" loading="lazy"><figcaption>Item live</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="screen-group">
+            <div class="sg-head"><span class="mono">Flow 7</span><h3>Wishlist and account</h3><p>Saved items flag price drops. Everything the old drawer hid now lives in Account, including seller verification and help.</p></div>
+            <div class="phones pink" role="region" aria-label="Wishlist and account screens" tabindex="0">
+              <figure><img src="../assets/images/totswap/screens/27-wishlist.webp" alt="Wishlist with a Price dropped tag" width="492" height="962" loading="lazy"><figcaption>Wishlist</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/28-account.webp" alt="Account with profile, children, orders and settings" width="492" height="962" loading="lazy"><figcaption>Account</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/29-seller-verification.webp" alt="Seller verification: mobile, ID, payout UPI and pickup address" width="492" height="962" loading="lazy"><figcaption>Seller verification</figcaption></figure>
+              <figure><img src="../assets/images/totswap/screens/30-help.webp" alt="Help with expandable FAQs" width="492" height="962" loading="lazy"><figcaption>Help</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="trust" class="case-section reveal" aria-labelledby="trust-title">
+          <span class="label mono"><b>11</b> — Designing for trust</span>
+          <h2 id="trust-title">Trust runs through every step.</h2>
+          <div class="split">
+            <ul class="case-list">
+              <li><strong>Before buying:</strong> condition grade, meter and checklist; verified seller badge; seller rating, reviews and reply time; multiple photos.</li>
+              <li><strong>While paying:</strong> payment is held until delivery, shown on the product page and at checkout.</li>
+              <li><strong>After delivery:</strong> rate the seller with specific tags, and return within seven days with free pickup.</li>
+              <li><strong>For sellers:</strong> verification (ID, payout UPI, pickup address) earns the badge, and the checklist sets honest expectations — which means fewer returns.</li>
+              <li><strong>Readable by everyone:</strong> buttons meet about 4.7:1 contrast, status never relies on colour alone, touch targets are at least 44px, and motion respects reduced-motion.</li>
+            </ul>
+            <figure class="phone-solo"><img src="../assets/images/totswap/screens/10-product-details.webp" alt="Product details with condition checklist and seller card" width="492" height="962" loading="lazy"><figcaption>Condition &amp; seller</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="outcomes" class="case-section reveal" aria-labelledby="outcomes-title">
+          <span class="label mono"><b>12</b> — Outcomes &amp; learnings</span>
+          <h2 id="outcomes-title">Fewer steps, more confidence.</h2>
+          <p>This was a course project, so there are no live usage numbers. Here is what the redesign changes, and how I’d measure it if it shipped.</p>
+          <div class="stats">
+            <div class="stat"><b>2</b><span>rounds of usability studies</span></div>
+            <div class="stat"><b>1</b><span>page checkout, down from four steps</span></div>
+            <div class="stat"><b>3</b><span>short steps to list an item</span></div>
+            <div class="stat"><b>30</b><span>screens in the 2026 clickable prototype</span></div>
+          </div>
+
+          <h3 class="sub">What I’d measure if it shipped</h3>
+          <ul class="case-list">
+            <li>Time from opening the app to first purchase, and checkout completion rate.</li>
+            <li>Time to list an item, and the share of listings that sell within 14 days.</li>
+            <li>Return rate, and how many returns are “not as described”.</li>
+          </ul>
+
+          <h3 class="sub">What I learned</h3>
+          <div class="cards-4">
+            <div class="mini-card"><h4>Research overturned my assumption</h4><p>I expected price to drive everything. Hearing parents talk about cleanliness and safety made trust the core of the design.</p></div>
+            <div class="mini-card"><h4>Small additions build trust</h4><p>A verified badge, a condition checklist and visible return terms did more for confidence than visual polish.</p></div>
+            <div class="mini-card"><h4>Testing earns its place</h4><p>Both study rounds changed the design: filters, product information, images and checkout all improved.</p></div>
+            <div class="mini-card"><h4>Sellers matter as much as buyers</h4><p>A marketplace only works if listing is easy, so the sell flow got the same care as checkout.</p></div>
+          </div>
+        </section>

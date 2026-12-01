@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glassify · Dany Jeshwar</title>
+<meta name="description" content="Exploring how mobile interface patterns can translate to smart glasses.">
+<meta property="og:title" content="Glassify · Dany Jeshwar">
+<meta property="og:description" content="Exploring how mobile interface patterns can translate to smart glasses.">
+<meta property="og:site_name" content="Dany Jeshwar">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="../assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="../index.html" aria-label="Dany Jeshwar, home">Dany Jeshwar<span class="dot" aria-hidden="true">.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#work">Projects</a></li>
+        <li><a href="../index.html#tools">Tools</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="icon-btn" href="https://github.com/danyjeshwar-ux" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub (opens in a new tab)</span>
+        </a>
+        <a class="icon-btn" href="https://x.com/dany_jeshwar" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only">X (opens in a new tab)</span>
+        </a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/dany-jeshwar/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn (opens in a new tab)</span>
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case wrap">
+  <div class="case-grid">
+    <aside class="case-side">
+      <a class="back" href="../index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to projects</a>
+      <nav class="toc" aria-label="On this page">
+        <span class="mono">On this page</span>
+        <ol>
+            <li><a href="#overview"><span class="n" aria-hidden="true">01</span>Overview</a></li>
+            <li><a href="#problem"><span class="n" aria-hidden="true">02</span>The opportunity</a></li>
+            <li><a href="#approach"><span class="n" aria-hidden="true">03</span>Design decisions</a></li>
+            <li><a href="#outcome"><span class="n" aria-hidden="true">04</span>Final delivery</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article>
+      <header class="case-head">
+        <span class="overline mono">Project 04 / 08 · Research · Interface Design</span>
+        <h1>Glassify</h1>
+        <p class="dek">Exploring how mobile interface patterns can translate to smart glasses.</p>
+        <ul class="chips" aria-label="Tags">
+          <li>Research</li>
+          <li>Smart glasses</li>
+        </ul>
+      </header>
+
+      <figure class="case-figure contain"><img src="../assets/images/projects/nreal-air-model.png" alt="Smart glasses interface concept" width="1200" height="687" fetchpriority="high"></figure>
+
+        <section id="overview" class="case-section reveal" aria-labelledby="overview-title">
+          <span class="label mono"><b>01</b> — Overview</span>
+          <h2 id="overview-title">Glassify</h2>
+          <p>Glassify explores the move from mobile UI to smartglass UI, considering how familiar interface ideas can be adapted to a different display and context.</p>
+        </section>
+        <section id="problem" class="case-section reveal" aria-labelledby="problem-title">
+          <span class="label mono"><b>02</b> — The opportunity</span>
+          <h2 id="problem-title">What needed to change?</h2>
+          <p>A mobile screen gives people a familiar, contained surface. Smart glasses change that relationship between interface, attention, and the surrounding world.</p>
+        </section>
+        <section id="approach" class="case-section reveal" aria-labelledby="approach-title">
+          <span class="label mono"><b>03</b> — Design decisions</span>
+          <h2 id="approach-title">Make the central idea easy to explore.</h2>
+          <p>The project frames the experience around translating mobile UI patterns for a wearable display, keeping the change in form factor at the center of the design exploration.</p>
+          <p class="callout">Exploring how mobile interface patterns can translate to smart glasses.</p>
+        </section>
+        <section id="outcome" class="case-section reveal" aria-labelledby="outcome-title">
+          <span class="label mono"><b>04</b> — Final delivery</span>
+          <h2 id="outcome-title">A focused project outcome.</h2>
+          <p>A research-led exploration of mobile interface patterns in a smart-glass context.</p>
+        </section>
+
+      <nav aria-label="Next project">
+        <a class="next" href="./halal-corner.html">
+          <span>
+            <span class="mono">Next project →</span>
+            <strong>Halal Corner</strong>
+            <span class="sub">Halal restaurant discovery</span>
+          </span>
+          <span class="thumb contain" aria-hidden="true"><img src="../assets/images/projects/halal-corner.png" alt="" loading="lazy"></span>
+        </a>
+      </nav>
+      <div class="case-foot">
+        <a class="back" href="../index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to all projects</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot mono">
+      <span>© <span id="year">2026</span> Dany Jeshwar</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
